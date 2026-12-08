@@ -56,12 +56,12 @@ class GitHub implements Plugin<Project> {
                 var items = URI.create("https://github.com/${path}/releases/expanded_assets/${version}")
                                         .toURL()
                                         .getText()
-                                        .split(Pattern.quote('<div data-view-component="true" class="d-flex flex-justify-start flex-items-center col-12 col-lg-6">'))
+                                        .split(Pattern.quote('<a href="'))
 
-                if (items.length != 4)
+                if (items.length != 3)
                     throw new RuntimeException("Cannot find JAR file for ${path} ${version} (filename = ${filename}) [tried release, expandedAssets has multiple files]")
 
-                var link = items[1].split('<a href="')[1].split('"')[0]
+                var link = items[0].split('"')[0]
                 downloadTo("https://github.com" + link, libF)
             } catch (e2) {
                 e2.printStackTrace()
